@@ -1,0 +1,39 @@
+.balloon-scene{position:relative;width:230px;height:145px;margin:0 auto 14px}
+.balloon{position:absolute;display:grid;place-items:center;border:0;border-radius:50% 50% 47% 47%;color:#fffaf3;box-shadow:inset -10px -8px 16px #603a3518,inset 8px 8px 15px #ffffff4a,0 14px 24px #76534622;cursor:pointer;touch-action:manipulation}
+.balloon:after{content:"";position:absolute;bottom:-8px;left:calc(50% - 5px);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:10px solid var(--balloon-color)}
+.balloon i{position:absolute;left:50%;top:calc(100% + 8px);height:50px;width:1px;background:#9b8275;transform-origin:top}
+.balloon-center{--balloon-color:#c96f62;width:88px;height:105px;left:71px;top:7px;background:radial-gradient(ellipse at 34% 24%,#f7c6b5,#d98276 55%,#bb655d);font:9px var(--mono);letter-spacing:.12em;animation:balloon-drift 3.5s ease-in-out infinite}
+.balloon-center:focus-visible{outline:2px solid #a96058;outline-offset:6px}
+.balloon-left{--balloon-color:#a99abd;width:56px;height:70px;left:27px;top:48px;background:radial-gradient(ellipse at 33% 20%,#ded5e9,#aaa0bd 72%);font-size:18px;animation:balloon-drift 4s ease-in-out infinite reverse}
+.balloon-right{--balloon-color:#e3bd72;width:57px;height:72px;right:25px;top:42px;background:radial-gradient(ellipse at 33% 20%,#f8df9e,#dfb963 70%);color:#fff9e9;font-size:20px;animation:balloon-drift 3.8s ease-in-out infinite;animation-delay:.5s}
+.welcome.opening .balloon-center{animation:balloon-pop .45s ease forwards}
+.welcome.opening .balloon-left,.welcome.opening .balloon-right{animation:balloon-fly .7s ease forwards}
+.welcome.opening .balloon-left{--fly-x:-90px}.welcome.opening .balloon-right{--fly-x:90px}
+.balloon:disabled{cursor:default}
+@keyframes balloon-drift{50%{translate:0 -8px;rotate:2deg}}
+@keyframes balloon-pop{35%{transform:scale(1.3)}100%{transform:scale(.05);opacity:0}}
+@keyframes balloon-fly{to{translate:var(--fly-x) -120px;opacity:0}}
+@media(max-width:520px){.balloon-scene{scale:.9;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.balloon{animation:none}.welcome.opening .balloon-center,.welcome.opening .balloon-left,.welcome.opening .balloon-right{animation:none;opacity:0}}
+.balloon-scene{display:none}
+.countdown-stage{width:190px;margin:0 auto 22px;display:grid;justify-items:center;gap:10px}
+.countdown-ring{position:relative;width:116px;height:116px;border-radius:50%;border:1px solid #be8a7c66;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fffdf7,#f0e5d8);box-shadow:0 0 0 9px #b8796e0c,0 14px 28px #684e3b14}
+.countdown-ring:before,.countdown-ring:after{content:"";position:absolute;inset:7px;border:1px dashed #be8a7c54;border-radius:50%;animation:welcome-ring 20s linear infinite}
+.countdown-ring:after{inset:-9px;border:1px solid #d8c4b455}
+.countdown-ring span{font:500 54px/1 var(--serif);color:#a96058;transition:transform .2s,opacity .2s}
+.countdown-ring i{position:absolute;right:9px;top:7px;color:#c69654;font-style:normal;font-size:15px}
+.countdown-ring span.tick{animation:number-tick .4s cubic-bezier(.2,.8,.2,1)}
+.countdown-stage>p{font:7px var(--mono);letter-spacing:.15em;color:#9a847a;margin:5px 0 0}
+.welcome.counting .countdown-ring{border-color:#c47d70;box-shadow:0 0 0 9px #b8796e12,0 0 30px #c96f6227}
+.welcome-content h1.birthday-callout em{color:#bd6f63}
+.welcome.counting .open-surprise{opacity:.62;transform:scale(.98)}
+.welcome-foot{transition:color .3s}
+.treat-note{position:relative;display:flex;align-items:center;gap:20px;padding:24px 28px;margin:0 40px 94px;background:#f0e5d8;border:1px solid #dfccba;border-radius:4px;overflow:hidden}
+.treat-icon{font-size:35px;filter:drop-shadow(0 4px 5px #5c443422)}
+.treat-note .overline{font-size:7px;margin:0 0 7px}
+.treat-note h2{font:500 20px var(--serif);margin:0 0 5px;color:#4b3b34}
+.treat-note p:last-child{font-size:10px;color:#776b62;margin:0}
+.treat-stamp{margin-left:auto;flex:none;border:1px dashed #bf8876;color:#a1675d;padding:9px 10px;text-align:center;transform:rotate(5deg);font:7px/1.5 var(--mono);letter-spacing:.06em}
+@keyframes number-tick{0%{opacity:0;transform:scale(.55) translateY(8px)}75%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:760px){.treat-note{margin:0 0 68px;padding:19px 16px;gap:12px}.treat-note h2{font-size:17px}.treat-icon{font-size:29px}.treat-stamp{font-size:6px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.countdown-ring:before,.countdown-ring:after{animation:none}.countdown-ring span.tick{animation:none}}
